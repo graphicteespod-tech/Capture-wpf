@@ -1,0 +1,267 @@
+<Window x:Class="ADBCapture.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:ADBCapture.App.ViewModels"
+        Title="ADB Capture V2" 
+        Width="1280" Height="800"
+        MinWidth="1000" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="Transparent">
+    
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+    
+    <Grid Background="{StaticResource BackgroundBrush}">
+        <Grid.ColumnDefinitions>
+            <!-- Sidebar -->
+            <ColumnDefinition Width="280"/>
+            <!-- Main Content -->
+            <ColumnDefinition Width="*"/>
+            <!-- Right Panel -->
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+        
+        <!-- ==================== LEFT SIDEBAR ==================== -->
+        <Border Grid.Column="0" 
+                Background="{StaticResource BackgroundSecondaryBrush}"
+                BorderThickness="0,0,1,0" 
+                BorderBrush="#1FFFFFFF">
+            <Grid Margin="16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <!-- App Title -->
+                <StackPanel Grid.Row="0" Margin="0,0,0,24">
+                    <TextBlock Text="ADB Capture V2" 
+                               FontSize="22" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                    <TextBlock Text="Native AOT Edition" 
+                               FontSize="12"
+                               Foreground="{StaticResource TextSecondaryBrush}"/>
+                </StackPanel>
+                
+                <!-- Device Section -->
+                <StackPanel Grid.Row="1">
+                    <Grid Margin="0,0,0,12">
+                        <TextBlock Text="📱 DEVICES" 
+                                   FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <Button Content="⟳ Refresh" 
+                                HorizontalAlignment="Right"
+                                Style="{StaticResource FluentButton}"
+                                Padding="10,4" FontSize="12"
+                                Command="{Binding RefreshDevicesCommand}"/>
+                    </Grid>
+                </StackPanel>
+                
+                <!-- Device List -->
+                <ListBox Grid.Row="2" 
+                         ItemsSource="{Binding Devices}"
+                         SelectedItem="{Binding SelectedDevice}"
+                         Style="{StaticResource FluentListBox}"
+                         ItemContainerStyle="{StaticResource FluentListBoxItem}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" 
+                                           FontSize="14"
+                                           Foreground="{StaticResource TextPrimaryBrush}"/>
+                                <TextBlock FontSize="11"
+                                           Foreground="{StaticResource TextSecondaryBrush}">
+                                    <Run Text="{Binding Serial}"/>
+                                    <Run Text=" • "/>
+                                    <Run Text="{Binding Status}"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                
+                <!-- Status Bar -->
+                <Border Grid.Row="3" Style="{StaticResource CardBorder}" Padding="12">
+                    <TextBlock Text="{Binding StatusMessage}" 
+                               FontSize="12" TextWrapping="Wrap"
+                               Foreground="{StaticResource TextSecondaryBrush}"/>
+                </Border>
+            </Grid>
+        </Border>
+        
+        <!-- ==================== MAIN VIEWPORT ==================== -->
+        <Grid Grid.Column="1" Margin="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            
+            <!-- Toolbar -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+                <Button Content="📷 Capture" Style="{StaticResource AccentButton}" 
+                        Command="{Binding CaptureScreenCommand}" Margin="0,0,8,0"/>
+                <Button Content="🎬 Record" Style="{StaticResource FluentButton}"
+                        Command="{Binding ToggleRecordingCommand}" Margin="0,0,8,0"/>
+                <Button Content="✂️ Clear Crop" Style="{StaticResource FluentButton}"
+                        Command="{Binding ClearCropCommand}" Margin="0,0,8,0"/>
+                <Button Content="📋 Copy Coords" Style="{StaticResource FluentButton}"
+                        Command="{Binding CopyCropCoordinatesCommand}"/>
+            </StackPanel>
+            
+            <!-- Image Viewport with Crop Overlay -->
+            <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="0" ClipToBounds="True">
+                <Grid x:Name="ViewportGrid" Background="#0A0A0A">
+                    <!-- Captured Image -->
+                    <Image x:Name="CaptureImage" 
+                           Source="{Binding CapturedImage}"
+                           Stretch="Uniform" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                    
+                    <!-- Crop Overlay Canvas -->
+                    <Canvas x:Name="CropCanvas" 
+                            Background="Transparent"
+                            MouseLeftButtonDown="CropCanvas_MouseLeftButtonDown"
+                            MouseMove="CropCanvas_MouseMove"
+                            MouseLeftButtonUp="CropCanvas_MouseLeftButtonUp">
+                        
+                        <!-- Crop Rectangle -->
+                        <Rectangle x:Name="CropRect"
+                                   Stroke="{StaticResource AccentLightBrush}"
+                                   StrokeThickness="2"
+                                   StrokeDashArray="4 2"
+                                   Fill="#330078D4"
+                                   Visibility="Collapsed"/>
+                    </Canvas>
+                    
+                    <!-- Placeholder when no image -->
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
+                                Visibility="{Binding CapturedImage, Converter={x:Null}, FallbackValue=Visible}">
+                        <TextBlock Text="📱" FontSize="64" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Click 'Capture' to get screen" 
+                                   FontSize="16" 
+                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   HorizontalAlignment="Center" Margin="0,12,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+        
+        <!-- ==================== RIGHT PANEL ==================== -->
+        <Border Grid.Column="2" 
+                Background="{StaticResource BackgroundSecondaryBrush}"
+                BorderThickness="1,0,0,0" 
+                BorderBrush="#1FFFFFFF">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="16">
+                    
+                    <!-- Crop Info -->
+                    <TextBlock Text="✂️ CROP REGION" 
+                               FontSize="11" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               Margin="0,0,0,12"/>
+                    
+                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <!-- Coords Grid -->
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                
+                                <StackPanel Grid.Column="0" Grid.Row="0" Margin="0,0,8,8">
+                                    <TextBlock Text="X" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                    <TextBlock Text="{Binding CropX, StringFormat=F0}" FontSize="18" 
+                                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Grid.Row="0" Margin="8,0,0,8">
+                                    <TextBlock Text="Y" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                    <TextBlock Text="{Binding CropY, StringFormat=F0}" FontSize="18" 
+                                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="0" Grid.Row="1" Margin="0,8,8,0">
+                                    <TextBlock Text="Width" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                    <TextBlock Text="{Binding CropWidth, StringFormat=F0}" FontSize="18" 
+                                               Foreground="{StaticResource AccentLightBrush}"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Grid.Row="1" Margin="8,8,0,0">
+                                    <TextBlock Text="Height" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                    <TextBlock Text="{Binding CropHeight, StringFormat=F0}" FontSize="18" 
+                                               Foreground="{StaticResource AccentLightBrush}"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Crop Preview -->
+                            <Border CornerRadius="4" Background="#11FFFFFF" Margin="0,0,0,12">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding CropPreviewImage}" Value="{x:Null}">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <Image Source="{Binding CropPreviewImage}" 
+                                       MaxHeight="150" Stretch="Uniform"
+                                       RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                            </Border>
+
+                            <!-- Actions -->
+                            <Button Content="💾 Save Crop" 
+                                    Style="{StaticResource FluentButton}"
+                                    Command="{Binding SaveCropCommand}"/>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Recording Info -->
+                    <TextBlock Text="🎬 RECORDING" 
+                               FontSize="11" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               Margin="0,0,0,12"/>
+                    
+                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <Grid>
+                                <TextBlock Text="Status" FontSize="12" 
+                                           Foreground="{StaticResource TextSecondaryBrush}"/>
+                                <TextBlock Text="{Binding IsRecording, Converter={x:Null}, FallbackValue='Stopped'}" 
+                                           HorizontalAlignment="Right" FontSize="12"
+                                           Foreground="{StaticResource TextPrimaryBrush}"/>
+                            </Grid>
+                            <Grid Margin="0,8,0,0">
+                                <TextBlock Text="Actions" FontSize="12" 
+                                           Foreground="{StaticResource TextSecondaryBrush}"/>
+                                <TextBlock Text="{Binding RecordedActionsCount}" 
+                                           HorizontalAlignment="Right" FontSize="12"
+                                           Foreground="{StaticResource AccentLightBrush}"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Quick Actions -->
+                    <TextBlock Text="⚡ QUICK ACTIONS" 
+                               FontSize="11" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               Margin="0,0,0,12"/>
+                    
+                    <StackPanel>
+                        <Button Content="🔄 Continuous Capture" Style="{StaticResource FluentButton}" 
+                                HorizontalAlignment="Stretch" Margin="0,0,0,8"/>
+                        <Button Content="🔍 OCR Selected Region" Style="{StaticResource FluentButton}" 
+                                HorizontalAlignment="Stretch" Margin="0,0,0,8"/>
+                        <Button Content="▶️ Play Last Macro" Style="{StaticResource FluentButton}" 
+                                HorizontalAlignment="Stretch"/>
+                    </StackPanel>
+                    
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>

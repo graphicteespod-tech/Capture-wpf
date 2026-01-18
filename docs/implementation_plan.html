@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADB Capture V2 - Implementation Plan</title>
+    <style>
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-card: #16213e;
+            --accent: #e94560;
+            --accent-light: #ff6b6b;
+            --text: #eaeaea;
+            --text-muted: #a0a0a0;
+            --success: #4ade80;
+            --warning: #fbbf24;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark), #0f0f23);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle { color: var(--text-muted); margin-bottom: 2rem; }
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent);
+        }
+        .card h2 { color: var(--accent-light); margin-bottom: 1rem; font-size: 1.3rem; }
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+        .badge-new { background: var(--success); color: #000; }
+        .badge-aot { background: var(--accent); color: #fff; }
+        .file-list { list-style: none; margin-top: 1rem; }
+        .file-list li {
+            padding: 0.75rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9rem;
+        }
+        .folder { color: var(--warning); }
+        .tree { margin-left: 1.5rem; border-left: 2px dashed rgba(255,255,255,0.1); padding-left: 1rem; }
+        pre {
+            background: #0d0d1a;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.85rem;
+        }
+        code { color: var(--success); }
+        .timestamp { color: var(--text-muted); font-size: 0.8rem; margin-top: 2rem; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏗 ADB Capture V2</h1>
+        <p class="subtitle">Implementation Plan - .NET 10 Native AOT</p>
+
+        <div class="card">
+            <h2>📁 Project Structure</h2>
+            <ul class="file-list">
+                <li><span class="folder">📂 g:\2026\antigravity\capture\</span></li>
+                <li class="tree"><span class="folder">📂 src\</span></li>
+                <li class="tree" style="margin-left: 3rem;">
+                    <span class="badge badge-new">NEW</span>
+                    <span class="badge badge-aot">AOT</span>
+                    ADBCapture.App\ (WPF Application)
+                </li>
+                <li class="tree" style="margin-left: 3rem;">
+                    <span class="badge badge-new">NEW</span>
+                    ADBCapture.Core\ (Business Logic)
+                </li>
+                <li class="tree" style="margin-left: 3rem;">
+                    <span class="badge badge-new">NEW</span>
+                    ADBCapture.AdbHandler\ (ADB Socket Client)
+                </li>
+                <li class="tree"><span class="folder">📂 docs\</span> (existing)</li>
+                <li class="tree"><span class="folder">📂 tests\</span> (prepared)</li>
+                <li class="tree">📄 ADBCapture.sln</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>⚙️ Native AOT Configuration</h2>
+            <pre><code>&lt;PropertyGroup&gt;
+  &lt;PublishAot&gt;true&lt;/PublishAot&gt;
+  &lt;TrimMode&gt;link&lt;/TrimMode&gt;
+  &lt;InvariantGlobalization&gt;true&lt;/InvariantGlobalization&gt;
+  &lt;IlcOptimizationPreference&gt;Speed&lt;/IlcOptimizationPreference&gt;
+  &lt;EnableTrimAnalyzer&gt;true&lt;/EnableTrimAnalyzer&gt;
+  &lt;EnableAotAnalyzer&gt;true&lt;/EnableAotAnalyzer&gt;
+  &lt;IsAotCompatible&gt;true&lt;/IsAotCompatible&gt;
+&lt;/PropertyGroup&gt;</code></pre>
+        </div>
+
+        <div class="card">
+            <h2>📦 Key Files Created</h2>
+            <ul class="file-list">
+                <li><span class="badge badge-aot">AOT</span> ADBCapture.App.csproj - WPF with Native AOT</li>
+                <li>App.xaml / MainWindow.xaml - WPF entry points</li>
+                <li>ADBCapture.Core.csproj - Core library</li>
+                <li>SourceGenerators/GeneratorMarker.cs - Placeholder for Source Generators</li>
+                <li>Models/Coordinate.cs - Immutable record struct</li>
+                <li>ADBCapture.AdbHandler.csproj - ADB communication</li>
+                <li>AdbClient.cs - Socket client placeholder</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🔧 Build Commands</h2>
+            <pre><code># Restore & Build
+dotnet restore ADBCapture.sln
+dotnet build ADBCapture.sln -c Release
+
+# Publish Native AOT
+dotnet publish src/ADBCapture.App/ADBCapture.App.csproj -c Release -r win-x64</code></pre>
+        </div>
+
+        <p class="timestamp">Generated: 2026-01-18 11:13 (UTC+7)</p>
+    </div>
+</body>
+</html>

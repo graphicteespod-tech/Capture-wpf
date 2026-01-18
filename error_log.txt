@@ -1,0 +1,244 @@
+﻿dotnet : Unhandled 
+exception. System.Wind
+ows.Markup.XamlParseEx
+ception: 'Set 
+property 'System.Windo
+ws.Controls.Primitives
+.Selector.SelectedItem
+' threw an 
+exception.' Line 
+number '65' and line 
+position '26'.
+At line:1 char:1
++ dotnet run 
+--project src/ADBCaptu
+re.App/ADBCapture.App.
+csproj 2>&1 |  ...
++ ~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~
+    + CategoryInfo    
+          : NotSpeci  
+  fied: (Unhandled    
+ excep... position    
+ '26'.:String) []    
+, RemoteException
+    + FullyQualifiedE 
+   rrorId : NativeCo  
+  mmandError
+ 
+ ---> System.InvalidOp
+erationException: 
+Cannot find 
+non-neutral culture 
+related to 'en-us'.
+   at System.Windows.M
+arkup.XmlLanguage.GetS
+pecificCulture()
+   at System.Windows.D
+ata.BindingExpressionB
+ase.GetCulture()
+   at System.Windows.D
+ata.BindingExpression.
+TransferValue(Object 
+newValue, Boolean 
+isASubPropertyChange)
+   at System.Windows.D
+ata.BindingExpression.
+Activate(Object item)
+   at System.Windows.D
+ata.BindingExpression.
+AttachToContext(Attach
+Attempt attempt)
+   at System.Windows.D
+ata.BindingExpression.
+AttachOverride(Depende
+ncyObject target, 
+DependencyProperty dp)
+   at System.Windows.D
+ata.BindingExpressionB
+ase.Attach(DependencyO
+bject target, 
+DependencyProperty dp)
+   at System.Windows.D
+ependencyObject.SetVal
+ueCommon(DependencyPro
+perty dp, Object 
+value, 
+PropertyMetadata 
+metadata, Boolean coer
+ceWithDeferredReferenc
+e, Boolean coerceWithC
+urrentValue, 
+OperationType 
+operationType, 
+Boolean isInternal)
+   at System.Windows.D
+ependencyObject.SetVal
+ue(DependencyProperty 
+dp, Object value)
+   at MS.Internal.Xaml
+.Runtime.ClrObjectRunt
+ime.SetValue(Object 
+inst, XamlMember 
+property, Object 
+value)
+   --- End of inner 
+exception stack trace 
+---
+   at System.Windows.M
+arkup.XamlReader.Rewra
+pException(Exception 
+e, IXamlLineInfo 
+lineInfo, Uri baseUri)
+   at System.Windows.M
+arkup.WpfXamlLoader.Lo
+ad(XamlReader 
+xamlReader, IXamlObjec
+tWriterFactory 
+writerFactory, 
+Boolean skipJournaledP
+roperties, Object 
+rootObject, XamlObject
+WriterSettings 
+settings, Uri baseUri)
+   at System.Windows.M
+arkup.WpfXamlLoader.Lo
+adBaml(XamlReader 
+xamlReader, Boolean sk
+ipJournaledProperties,
+ Object rootObject, 
+XamlAccessLevel 
+accessLevel, Uri 
+baseUri)
+   at System.Windows.M
+arkup.XamlReader.LoadB
+aml(Stream stream, 
+ParserContext 
+parserContext, Object 
+parent, Boolean 
+closeStream)
+   at System.Windows.A
+pplication.LoadBamlStr
+eamWithSyncInfo(Stream
+ stream, 
+ParserContext pc)
+   at System.Windows.A
+pplication.DoStartup()
+   at System.Windows.A
+pplication.<.ctor>b__1
+_0(Object unused)
+   at System.Windows.T
+hreading.ExceptionWrap
+per.InternalRealCall(D
+elegate callback, 
+Object args, Int32 
+numArgs)
+   at System.Windows.T
+hreading.ExceptionWrap
+per.TryCatchWhen(Objec
+t source, Delegate 
+callback, Object 
+args, Int32 numArgs, 
+Delegate catchHandler)
+   at System.Windows.T
+hreading.DispatcherOpe
+ration.InvokeImpl()
+   at MS.Internal.Cult
+urePreservingExecution
+Context.CallbackWrappe
+r(Object obj)
+   at System.Threading
+.ExecutionContext.RunI
+nternal(ExecutionConte
+xt executionContext, 
+ContextCallback 
+callback, Object 
+state)
+--- End of stack 
+trace from previous 
+location ---
+   at System.Threading
+.ExecutionContext.RunI
+nternal(ExecutionConte
+xt executionContext, 
+ContextCallback 
+callback, Object 
+state)
+   at MS.Internal.Cult
+urePreservingExecution
+Context.Run(CulturePre
+servingExecutionContex
+t executionContext, 
+ContextCallback 
+callback, Object 
+state)
+   at System.Windows.T
+hreading.DispatcherOpe
+ration.Invoke()
+   at System.Windows.T
+hreading.Dispatcher.Pr
+ocessQueue()
+   at System.Windows.T
+hreading.Dispatcher.Wn
+dProcHook(IntPtr 
+hwnd, Int32 msg, 
+IntPtr wParam, IntPtr 
+lParam, Boolean& 
+handled)
+   at MS.Win32.HwndWra
+pper.WndProc(IntPtr 
+hwnd, Int32 msg, 
+IntPtr wParam, IntPtr 
+lParam, Boolean& 
+handled)
+   at MS.Win32.HwndSub
+class.DispatcherCallba
+ckOperation(Object o)
+   at System.Windows.T
+hreading.ExceptionWrap
+per.InternalRealCall(D
+elegate callback, 
+Object args, Int32 
+numArgs)
+   at System.Windows.T
+hreading.ExceptionWrap
+per.TryCatchWhen(Objec
+t source, Delegate 
+callback, Object 
+args, Int32 numArgs, 
+Delegate catchHandler)
+   at System.Windows.T
+hreading.Dispatcher.Le
+gacyInvokeImpl(Dispatc
+herPriority priority, 
+TimeSpan timeout, 
+Delegate method, 
+Object args, Int32 
+numArgs)
+   at System.Windows.T
+hreading.Dispatcher.In
+voke(DispatcherPriorit
+y priority, Delegate 
+method, Object arg)
+   at MS.Win32.HwndSub
+class.SubclassWndProc(
+IntPtr hwnd, Int32 
+msg, IntPtr wParam, 
+IntPtr lParam)
+   at MS.Win32.UnsafeN
+ativeMethods.DispatchM
+essage(MSG& msg)
+   at System.Windows.T
+hreading.Dispatcher.Pu
+shFrameImpl(Dispatcher
+Frame frame)
+   at System.Windows.A
+pplication.RunDispatch
+er(Object ignore)
+   at System.Windows.A
+pplication.RunInternal
+(Window window)
+   at ADBCapture.App.A
+pp.Main()

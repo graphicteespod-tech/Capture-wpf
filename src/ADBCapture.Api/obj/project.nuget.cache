@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "8G5r5AcDtgk=",
+  "success": true,
+  "projectFilePath": "G:\\2026\\antigravity\\capture\\src\\ADBCapture.Api\\ADBCapture.Api.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\tydo8\\.nuget\\packages\\microsoft.net.illink.tasks\\10.0.2\\microsoft.net.illink.tasks.10.0.2.nupkg.sha512"
+  ],
+  "logs": []
+}

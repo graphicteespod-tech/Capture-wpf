@@ -1,0 +1,15 @@
+G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\bin\Debug\net10.0\ADBCapture.AdbHandler.deps.json
+G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\bin\Debug\net10.0\ADBCapture.AdbHandler.dll
+G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\bin\Debug\net10.0\ADBCapture.AdbHandler.pdb
+G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\bin\Debug\net10.0\ADBCapture.Core.dll
+G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\bin\Debug\net10.0\ADBCapture.Core.pdb
+G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\obj\Debug\net10.0\ADBCapture.AdbHandler.csproj.AssemblyReference.cache
+G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\obj\Debug\net10.0\ADBCapture.AdbHandler.GeneratedMSBuildEditorConfig.editorconfig
+G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\obj\Debug\net10.0\ADBCapture.AdbHandler.AssemblyInfoInputs.cache
+G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\obj\Debug\net10.0\ADBCapture.AdbHandler.AssemblyInfo.cs
+G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\obj\Debug\net10.0\ADBCapture.AdbHandler.csproj.CoreCompileInputs.cache
+G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\obj\Debug\net10.0\ADBCaptu.D563C0F6.Up2Date
+G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\obj\Debug\net10.0\ADBCapture.AdbHandler.dll
+G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\obj\Debug\net10.0\refint\ADBCapture.AdbHandler.dll
+G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\obj\Debug\net10.0\ADBCapture.AdbHandler.pdb
+G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\obj\Debug\net10.0\ref\ADBCapture.AdbHandler.dll

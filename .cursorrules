@@ -1,0 +1,7 @@
+# CORE INSTRUCTIONS FOR ANTIGRAVITY
+
+- Luôn kiểm tra tính tương thích Native AOT trước khi viết mã.
+- Nếu User yêu cầu một thư viện không hỗ trợ AOT, hãy đề xuất giải pháp thay thế.
+- Ưu tiên sử dụng Primary Constructors (C# 12+) và Collection Expressions (C# 13+).
+- Luôn viết mã theo phong cách Functional Programming nếu có thể để giảm thiểu trạng thái (State) dư thừa.
+- Trước khi tạo file mới, hãy thông báo cấu trúc thư mục cho Tech Lead (User).

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ADBCapture.Api</RootNamespace>
+    
+    <!-- AOT Compatibility -->
+    <IsTrimmable>true</IsTrimmable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ADBCapture.Core\ADBCapture.Core.csproj" />
+    <ProjectReference Include="..\ADBCapture.AdbHandler\ADBCapture.AdbHandler.csproj" />
+  </ItemGroup>
+
+</Project>

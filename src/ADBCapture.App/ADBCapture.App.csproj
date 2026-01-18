@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>ADBCapture.App</RootNamespace>
+    <AssemblyName>ADBCapture</AssemblyName>
+    
+    <!-- Required for LibraryImport P/Invoke -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    
+    <!-- Note: InvariantGlobalization=true breaks WPF culture bindings -->
+    
+    <!-- AOT Analyzers for development (catch AOT issues early) -->
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+  </PropertyGroup>
+
+  <!-- Native AOT only when publishing (WPF limitation) -->
+  <PropertyGroup Condition="'$(PublishAot)' == 'true'">
+    <TrimMode>partial</TrimMode>
+    <IlcOptimizationPreference>Speed</IlcOptimizationPreference>
+    <SuppressTrimAnalysisWarnings>false</SuppressTrimAnalysisWarnings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ADBCapture.Core\ADBCapture.Core.csproj" />
+    <ProjectReference Include="..\ADBCapture.AdbHandler\ADBCapture.AdbHandler.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.*" />
+  </ItemGroup>
+
+</Project>
