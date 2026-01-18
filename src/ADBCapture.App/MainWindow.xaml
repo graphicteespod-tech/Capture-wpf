@@ -1,7 +1,7 @@
 <Window x:Class="ADBCapture.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="clr-namespace:ADBCapture.App.ViewModels"
+        xmlns:vm="clr-namespace:ADBCapture.ViewModels"
         Title="ADB Capture V2" 
         Width="1280" Height="800"
         MinWidth="1000" MinHeight="600"
@@ -253,10 +253,13 @@
                     
                     <StackPanel>
                         <Button Content="🔄 Continuous Capture" Style="{StaticResource FluentButton}" 
+                                Command="{Binding ToggleContinuousCaptureCommand}"
                                 HorizontalAlignment="Stretch" Margin="0,0,0,8"/>
                         <Button Content="🔍 OCR Selected Region" Style="{StaticResource FluentButton}" 
+                                Command="{Binding PerformOcrCommand}"
                                 HorizontalAlignment="Stretch" Margin="0,0,0,8"/>
                         <Button Content="▶️ Play Last Macro" Style="{StaticResource FluentButton}" 
+                                Command="{Binding PlayLastMacroCommand}"
                                 HorizontalAlignment="Stretch"/>
                     </StackPanel>
                     

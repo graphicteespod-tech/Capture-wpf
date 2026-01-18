@@ -13,3 +13,4 @@ G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\obj\Debug\net10.0\ADBCaptu
 G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\obj\Debug\net10.0\refint\ADBCapture.AdbHandler.dll
 G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\obj\Debug\net10.0\ADBCapture.AdbHandler.pdb
 G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\obj\Debug\net10.0\ref\ADBCapture.AdbHandler.dll
+G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\obj\Debug\net10.0\ADBCapture.AdbHandler.sourcelink.json

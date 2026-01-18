@@ -29,3 +29,4 @@ G:\2026\antigravity\capture\src\ADBCapture.App\obj\Debug\net10.0-windows\Themes\
 G:\2026\antigravity\capture\src\ADBCapture.App\obj\Debug\net10.0-windows\App.baml
 G:\2026\antigravity\capture\src\ADBCapture.App\obj\Debug\net10.0-windows\GeneratedInternalTypeHelper.g.cs
 G:\2026\antigravity\capture\src\ADBCapture.App\obj\Debug\net10.0-windows\ADBCapture_MarkupCompile.lref
+G:\2026\antigravity\capture\src\ADBCapture.App\obj\Debug\net10.0-windows\ADBCapture.App.sourcelink.json

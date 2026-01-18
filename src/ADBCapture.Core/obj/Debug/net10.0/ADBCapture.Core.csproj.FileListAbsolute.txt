@@ -9,3 +9,4 @@ G:\2026\antigravity\capture\src\ADBCapture.Core\obj\Debug\net10.0\ADBCapture.Cor
 G:\2026\antigravity\capture\src\ADBCapture.Core\obj\Debug\net10.0\refint\ADBCapture.Core.dll
 G:\2026\antigravity\capture\src\ADBCapture.Core\obj\Debug\net10.0\ADBCapture.Core.pdb
 G:\2026\antigravity\capture\src\ADBCapture.Core\obj\Debug\net10.0\ref\ADBCapture.Core.dll
+G:\2026\antigravity\capture\src\ADBCapture.Core\obj\Debug\net10.0\ADBCapture.Core.sourcelink.json

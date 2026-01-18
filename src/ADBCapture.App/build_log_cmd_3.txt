@@ -1,0 +1,13 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  ADBCapture.Core -> G:\2026\antigravity\capture\src\ADBCapture.Core\bin\Debug\net10.0\ADBCapture.Core.dll
+  ADBCapture.AdbHandler -> G:\2026\antigravity\capture\src\ADBCapture.AdbHandler\bin\Debug\net10.0\ADBCapture.AdbHandler.dll
+G:\2026\antigravity\capture\src\ADBCapture.App\obj\Debug\net10.0-windows\MainWindow.g.cs(11,22): error CS0234: The type or namespace name 'ViewModels' does not exist in the namespace 'ADBCapture.App' (are you missing an assembly reference?) [G:\2026\antigravity\capture\src\ADBCapture.App\ADBCapture.App_wng4wrng_wpftmp.csproj]
+
+Build FAILED.
+
+G:\2026\antigravity\capture\src\ADBCapture.App\obj\Debug\net10.0-windows\MainWindow.g.cs(11,22): error CS0234: The type or namespace name 'ViewModels' does not exist in the namespace 'ADBCapture.App' (are you missing an assembly reference?) [G:\2026\antigravity\capture\src\ADBCapture.App\ADBCapture.App_wng4wrng_wpftmp.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:01.60

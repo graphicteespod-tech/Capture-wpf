@@ -4,7 +4,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Shapes;
 using ADBCapture.App.Native;
-using ADBCapture.App.ViewModels;
+using ADBCapture.ViewModels;
 
 namespace ADBCapture.App;
 
@@ -103,11 +103,33 @@ public partial class MainWindow : Window
             ViewModel.CropHeight = 0;
         }
         
-        // Record tap if recording
+        // Record tap if recording and crop was tiny (click)
         if (ViewModel.IsRecording && CropRect.Width < 10 && CropRect.Height < 10)
         {
-            // This was a click, not a drag
-            ViewModel.RecordedActionsCount++;
+            // Calculate tap coordinates
+            var clickPoint = e.GetPosition(CropCanvas);
+            
+            double canvasWidth = CropCanvas.ActualWidth;
+            double canvasHeight = CropCanvas.ActualHeight;
+            double imageWidth = ViewModel.CaptureWidth;
+            double imageHeight = ViewModel.CaptureHeight;
+            
+            if (imageWidth > 0 && imageHeight > 0)
+            {
+                double scale = Math.Min(canvasWidth / imageWidth, canvasHeight / imageHeight);
+                double displayWidth = imageWidth * scale;
+                double displayHeight = imageHeight * scale;
+                double offsetX = (canvasWidth - displayWidth) / 2;
+                double offsetY = (canvasHeight - displayHeight) / 2;
+                
+                double imageX = (clickPoint.X - offsetX) / scale;
+                double imageY = (clickPoint.Y - offsetY) / scale;
+                
+                if (imageX >= 0 && imageX <= imageWidth && imageY >= 0 && imageY <= imageHeight)
+                {
+                    ViewModel.RecordTap(imageX, imageY);
+                }
+            }
         }
     }
     

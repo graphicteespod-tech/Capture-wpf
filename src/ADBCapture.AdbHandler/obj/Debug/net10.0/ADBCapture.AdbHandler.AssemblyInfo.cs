@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ADBCapture.AdbHandler")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f17f3e10e8c442330daf96622470819288177604")]
 [assembly: System.Reflection.AssemblyProductAttribute("ADBCapture.AdbHandler")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ADBCapture.AdbHandler")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
